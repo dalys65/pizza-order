@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block title %}Hello world{% endblock %}
+
+
+{% block content %}
+<h1>Homepage</h1>
+<h1>Order: {{ meal.name }}</h1>
+<form method="POST">{% csrf_token %}
+{{ form.as_p }}
+<button type="submit">Place Order</button>
+</form>
+{% endblock %}

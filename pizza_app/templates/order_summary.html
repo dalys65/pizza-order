@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}Hello world{% endblock %}
+
+
+{% block content %}
+<h1>Homepage</h1>
+<h1>Order Summary</h1>
+<p>Meal: {{ order.meal.name }}</p>
+<p>Extras:</p>
+<ul>
+{% for t in order.extra_toppings.all %}
+<li>{{ t.name }} (€{{ t.price }})</li>
+{% empty %}
+<li>No extra toppings</li>
+{% endfor %}
+</ul>
+<p>Created at: {{ order.created_at }}</p>
+{% endblock %}
